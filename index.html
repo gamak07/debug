@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>System Diagnostic | Error 404</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <div class="container">
+      <div class="terminal-window">
+        <div class="header">
+          <div class="dot red"></div>
+          <div class="dot yellow"></div>
+          <div class="dot green"></div>
+        </div>
+
+        <div id="screen-1">
+          <h2>⚠️ CONNECTION LOST</h2>
+          <p>
+            Server cannot reach user:
+            <span style="color: #ffbd2f">@Rukayah</span>
+          </p>
+          <p>Last packet received: Tuesday Morning.</p>
+          <p>Status: <span class="blink">Silent</span></p>
+          <button
+            onclick="startScan()"
+            style="
+              margin-top: 20px;
+              background: #238636;
+              color: white;
+              border: none;
+            "
+          >
+            Run Diagnostic Tool
+          </button>
+        </div>
+
+        <div id="screen-2" class="hidden">
+          <h2>SCANNING SYSTEM...</h2>
+          <p id="log-text">Initializing...</p>
+          <div class="status-bar" style="display: block">
+            <div class="progress" id="progress"></div>
+          </div>
+        </div>
+
+        <div id="screen-3" class="hidden">
+          <h2>DIAGNOSIS COMPLETE</h2>
+          <p>
+            Error Found:
+            <strong style="color: #ff5f56">Unresponsive User Exception</strong>
+          </p>
+          <p>Please select the root cause to restore connection:</p>
+
+          <div class="options" style="display: flex">
+            <button onclick="resolve('busy')">
+              A) ICAN/School Stress Overload 🤯
+            </button>
+            <button onclick="resolve('forgot')">
+              B) I saw the text but forgot to reply 😅
+            </button>
+            <button onclick="resolve('ghost')">
+              C) I was intentionally ghosting you 👻
+            </button>
+          </div>
+        </div>
+
+        <div id="screen-4" class="hidden">
+          <h2>✅ ISSUE RESOLVED</h2>
+          <p id="resolution-text"></p>
+          <p class="success-msg" style="display: block">Ticket Closed.</p>
+          <p style="margin-top: 15px; font-size: 0.8rem">
+            Note: Developer is traveling this weekend. Have a lovely weekend!
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
